@@ -6,7 +6,7 @@ import random
 # 1. APNI SAARI KEYS YAHAN PASTE KAREIN
 # ==========================================
 AMAZON_TRACKING_ID = "rohit061b-21"        # Amazon Associates ID
-RAPIDAPI_KEY = "Oa3ae3518amshecfd2a6a6048654P1e3540xxxxxxxxxxx"        # RapidAPI Key
+RAPIDAPI_KEY = “0a3ae3518amshecfd2a6a6048654p1e3540..."     # RapidAPI Key
 GEMINI_API_KEY = "AQ.Ab8RN6Juu3Q2UqHRcSREqgMQTNIQSHy89pefi8N2IM3D84Am_g"        # Google AI Studio Key
 JSON2VIDEO_API_KEY = "4aheLQsf8U3elak3kV7dQriSGHSeRGGD4Dk4n2Uh"     # JSON2Video Key
 UPLOAD_POST_API_KEY = "eyJhbGCiDiJIUZI1NiIsInR5cCI6I"    # Upload-Post API Key
