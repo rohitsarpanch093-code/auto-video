@@ -12,7 +12,7 @@ JSON2VIDEO_API_KEY = "4aheLQsf8U3elak3kV7dQriSGHSeRGGD4Dk4n2Uh"     # JSON2Video
 UPLOAD_POST_API_KEY = "eyJhbGCiOiJIUzI1NiIsInR5cCI6I"    # Upload-Post API 
 
 # Telegram Details
-TELEGRAM_BOT_TOKEN = "9035714417:AAHg6HB1SwAlWlN3nl91sm5WbGBZI-kd4jE"
+TELEGRAM_BOT_TOKEN = "AAHg6HB1SwAlWlN3nl91sm5WbGBZI-kd4jE"
 TELEGRAM_CHAT_ID = "@M10thgroupsofindustry”
 
 # Aapke Profiles
