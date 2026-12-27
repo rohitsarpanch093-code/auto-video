@@ -3,13 +3,13 @@ import time
 import random
 
 # ==========================================
-# 1. API KEYS SETUP
+# 1. COMPLETE API KEYS SETUP
 # ==========================================
 AMAZON_TRACKING_ID = "rohit061b-21"
-RAPIDAPI_KEY = "0a3ae3518amshecfd2a6a6048654p1e3540"
+RAPIDAPI_KEY = "81389be269msh313e3adec2ceba8p11a7bdjsn1d4506650f6f"
 GEMINI_API_KEY = "AQ.Ab8RN6Juu3Q2UqHRcSREqgMQTNIQSHy89pefi8N2IM3D84Am_g"
 JSON2VIDEO_API_KEY = "4aheLQsf8U3elak3kV7dQriSGHSeRGGD4Dk4n2Uh"
-UPLOAD_POST_API_KEY = "eyJlbWFpbCI6InJvaGl0c2FycGFuY2gwOTNAZ21haWwuY29tIiwiZXhwIjo0OTUxOTMwMTk3LCJqdGkiOiJhOWNmMmU5Ny1iODFlLTRiYTctODhiYi04ZTJiZTZlZGU5ZDYifQ.XPnQKUBDWsRAEKs2pHDdKqDKsHqQL3Kp0fJ6ommloew”
+UPLOAD_POST_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InJvaGl0c2FycGFuY2gwOTNAZ21haWwuY29tIiwiZXhwIjo0OTUxOTczMTYxLCJqdGkiOiI1ZTBmNmMyNi01NjBiLTQ5MDgtYmYwOC1iNGFiYzY3YWM4ZDQifQ.i3AtItm-fnGkVEJITIJeBfeyuJ7uRoBLPJr5B52-5hM"
 
 # Aapke Upload-Post Profiles
 PROFILES = [
@@ -33,7 +33,7 @@ def get_random_amazon_deal():
             url, 
             headers=headers, 
             params={"query": random.choice(queries), "country": "IN"},
-            timeout=20
+            timeout=25
         )
         if res.status_code != 200:
             print("RapidAPI Error:", res.status_code, res.text)
@@ -68,7 +68,7 @@ def make_script(title):
         res = requests.post(
             url, 
             json={"contents": [{"parts": [{"text": prompt}]}]},
-            timeout=20
+            timeout=25
         )
         data = res.json()
         return data["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -98,7 +98,7 @@ def make_video(img_url, script):
         ]
     }
     try:
-        res = requests.post(url, headers=headers, json=payload, timeout=20).json()
+        res = requests.post(url, headers=headers, json=payload, timeout=25).json()
         project = res.get("project")
         if not project:
             print("JSON2Video Start Error:", res)
@@ -107,7 +107,7 @@ def make_video(img_url, script):
         print(f"Video render ho raha hai (Project ID: {project})...")
         for _ in range(30):
             time.sleep(10)
-            status = requests.get(f"{url}?project={project}", headers=headers, timeout=20).json()
+            status = requests.get(f"{url}?project={project}", headers=headers, timeout=25).json()
             movie_status = status.get("movie", {}).get("status")
             if movie_status == "done":
                 return status["movie"]["url"]
