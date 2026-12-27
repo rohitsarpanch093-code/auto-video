@@ -10,9 +10,7 @@ RAPIDAPI_KEY = "0a3ae3518amshecfd2a6a6048654p1e3540..."     # RapidAPI Key
 GEMINI_API_KEY = "AQ.Ab8RN6Juu3Q2UqHRcSREqgMQTNIQSHy89pefi8N2IM3D84Am_g"        # Google AI Studio Key 
 JSON2VIDEO_API_KEY = "4aheLQsf8U3elak3kV7dQriSGHSeRGGD4Dk4n2Uh"   # JSON2Video Key
 UPLOAD_POST_API_KEY = "eyJhbGCiOiJIUzI1NiIsInR5cCI6I"    # Upload-Post API 
-#Telegram Details
-TELEGRAM_BOT_TOKEN = "9035714417:AAHg6HB1SwAlWlN3nl91sm5WbGBZI-kd4jE
-TELEGRAM_CHAT_ID = "@Arohi_Affiliate_marketing_bot”
+
 
 # Aapke Profiles
 PROFILES = [
