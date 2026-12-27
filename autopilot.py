@@ -11,10 +11,6 @@ GEMINI_API_KEY = "AQ.Ab8RN6Juu3Q2UqHRcSREqgMQTNIQSHy89pefi8N2IM3D84Am_g"        
 JSON2VIDEO_API_KEY = "4aheLQsf8U3elak3kV7dQriSGHSeRGGD4Dk4n2Uh"   # JSON2Video Key
 UPLOAD_POST_API_KEY = "eyJhbGCiOiJIUzI1NiIsInR5cCI6I"    # Upload-Post API 
 
-# Telegram Details
-TELEGRAM_BOT_TOKEN = "9035714417:AAHg6HB1SwAlWlN3nl91sm5WbGBZI-kd4jE”
-TELEGRAM_CHAT_ID = "@M10thgroupsofindustry”
-
 # Aapke Profiles
 PROFILES = [
     {"user": "profile_1", "platforms": ["youtube", "facebook", "instagram"]},
