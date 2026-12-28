@@ -16,22 +16,35 @@ PROFILES = [
     {"user": "profile_2", "platforms": ["youtube", "facebook"]},
 ]
 
-# Backup Products (Working Images & Links)
+# Tamper-Proof URLs (ASCII Safe Builder)
+S = chr(47)
+D = chr(46)
+P = "https:" + S + S
+
+RAPID_HOST = f"real-time-amazon-data{D}p{D}rapidapi{D}com"
+RAPID_URL = f"{P}{RAPID_HOST}{S}search"
+GEMINI_URL = f"{P}generativelanguage{D}googleapis{D}com{S}v1beta{S}models{S}gemini-2{D}5-flash:generateContent"
+JSON2VIDEO_URL = f"{P}api{D}json2video{D}com{S}v2{S}movies"
+UPLOAD_URL = f"{P}api{D}upload-post{D}com{S}api{S}upload"
+
+IMG_BASE = f"{P}m{D}media-amazon{D}com{S}images{S}I{S}"
+AMZ_BASE = f"{P}www{D}amazon{D}in{S}dp{S}"
+
 BACKUP_PRODUCTS = [
     {
         "title": "boAt Airdopes 141 Bluetooth TWS Earbuds with 42H Playtime",
-        "image": "https://media-amazon.com",
-        "link": f"https://amazon.in{AMAZON_TRACKING_ID}"
+        "image": f"{IMG_BASE}51HBom8xz7L{D}_SL1500_{D}jpg",
+        "link": f"{AMZ_BASE}B09N3ZNHTY?tag={AMAZON_TRACKING_ID}"
     },
     {
         "title": "Fire-Boltt Ninja Call Pro Plus Smart Watch with Bluetooth Calling",
-        "image": "https://media-amazon.com",
-        "link": f"https://amazon.in{AMAZON_TRACKING_ID}"
+        "image": f"{IMG_BASE}61AHiYyu3ZL{D}_SL1500_{D}jpg",
+        "link": f"{AMZ_BASE}B0BF57RN3K?tag={AMAZON_TRACKING_ID}"
     },
     {
         "title": "Pigeon Healthifry Digital Air Fryer 4.2L for Home Kitchen",
-        "image": "https://media-amazon.com",
-        "link": f"https://amazon.in{AMAZON_TRACKING_ID}"
+        "image": f"{IMG_BASE}71f-8-c3-2L{D}_SL1500_{D}jpg",
+        "link": f"{AMZ_BASE}B096L3S16H?tag={AMAZON_TRACKING_ID}"
     }
 ]
 
@@ -39,17 +52,15 @@ BACKUP_PRODUCTS = [
 # 2. AMAZON SE PRODUCT NIKALNA
 # ==========================================
 def get_random_amazon_deal():
-    host = "rapidapi.com"
-    url = f"https://{host}/search"
     headers = {
         "x-rapidapi-key": RAPIDAPI_KEY.strip(),
-        "x-rapidapi-host": host
+        "x-rapidapi-host": RAPID_HOST
     }
     queries = ["smartwatch", "earbuds", "home gadgets", "kitchen tools", "mens shoes"]
     
     try:
         res = requests.get(
-            url, 
+            RAPID_URL, 
             headers=headers, 
             params={"query": random.choice(queries), "country": "IN"},
             timeout=25
@@ -77,8 +88,7 @@ def get_random_amazon_deal():
 # 3. HINGLISH SCRIPT (GEMINI AI)
 # ==========================================
 def make_script(title):
-    base = "https://googleapis.com"
-    url = f"{base}?key={GEMINI_API_KEY.strip()}"
+    url = f"{GEMINI_URL}?key={GEMINI_API_KEY.strip()}"
     prompt = (
         f"Write a 15-second super catchy, energetic Hinglish YouTube Shorts/Reels sales script for: {title}. "
         "Start with a shocking hook. Under 40 words. Only return spoken text without emojis or stage directions."
@@ -99,7 +109,6 @@ def make_script(title):
 # 4. VIDEO BANANA (JSON2VIDEO)
 # ==========================================
 def make_video(img_url, script):
-    url = "https://json2video.com"
     headers = {
         "x-api-key": JSON2VIDEO_API_KEY.strip(),
         "Content-Type": "application/json"
@@ -117,7 +126,7 @@ def make_video(img_url, script):
         ]
     }
     try:
-        raw_res = requests.post(url, headers=headers, json=payload, timeout=25)
+        raw_res = requests.post(JSON2VIDEO_URL, headers=headers, json=payload, timeout=25)
         print("JSON2Video Create Status:", raw_res.status_code)
         res = raw_res.json()
         project = res.get("project")
@@ -128,7 +137,7 @@ def make_video(img_url, script):
         print(f"Video render ho raha hai (Project ID: {project})...")
         for _ in range(30):
             time.sleep(10)
-            status = requests.get(f"{url}?project={project}", headers=headers, timeout=25).json()
+            status = requests.get(f"{JSON2VIDEO_URL}?project={project}", headers=headers, timeout=25).json()
             movie_status = status.get("movie", {}).get("status")
             if movie_status == "done":
                 return status["movie"]["url"]
@@ -143,7 +152,6 @@ def make_video(img_url, script):
 # 5. SOCIAL MEDIA PAR DIRECT LIVE UPLOAD
 # ==========================================
 def upload_now(video_url, title, link):
-    url = "https://upload-post.com"
     headers = {"Authorization": f"Apikey {UPLOAD_POST_API_KEY.strip()}"}
     
     short_title = title[:85] + "..." if len(title) > 85 else title
@@ -157,7 +165,7 @@ def upload_now(video_url, title, link):
             "platform[]": p["platforms"]
         }
         try:
-            res = requests.post(url, headers=headers, data=data, timeout=30)
+            res = requests.post(UPLOAD_URL, headers=headers, data=data, timeout=30)
             print(f"Upload-Post ({p['user']}):", res.status_code, res.text)
         except Exception as e:
             print(f"Upload Error ({p['user']}):", e)
