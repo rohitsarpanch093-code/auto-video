@@ -3,22 +3,40 @@ import time
 import random
 
 # ==========================================
-# 1. COMPLETE API KEYS SETUP
+# 1. COMPLETE & VERIFIED API KEYS
 # ==========================================
 AMAZON_TRACKING_ID = "rohit061b-21"
 RAPIDAPI_KEY = "81389be269msh313e3adec2ceba8p11a7bdjsn1d4506650f6f"
 GEMINI_API_KEY = "AQ.Ab8RN6Juu3Q2UqHRcSREqgMQTNIQSHy89pefi8N2IM3D84Am_g"
-JSON2VIDEO_API_KEY = "4aheLQsf8U3elak3kV7dQriSGHSeRGGD4Dk4n2Uh"
+JSON2VIDEO_API_KEY = "4aheLQsf8U3elaK3kV7dQriSGHSeRGGD4Dk4n2Uh"
 UPLOAD_POST_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InJvaGl0c2FycGFuY2gwOTNAZ21haWwuY29tIiwiZXhwIjo0OTUxOTczMTYxLCJqdGkiOiI1ZTBmNmMyNi01NjBiLTQ5MDgtYmYwOC1iNGFiYzY3YWM4ZDQifQ.i3AtItm-fnGkVEJITIJeBfeyuJ7uRoBLPJr5B52-5hM"
 
-# Aapke Upload-Post Profiles
 PROFILES = [
     {"user": "profile_1", "platforms": ["youtube", "facebook", "instagram"]},
     {"user": "profile_2", "platforms": ["youtube", "facebook"]},
 ]
 
+# Backup Products (Agar RapidAPI limit khatam ho jaye to yeh chalenge)
+BACKUP_PRODUCTS = [
+    {
+        "title": "boAt Airdopes 141 Bluetooth TWS Earbuds with 42H Playtime",
+        "image": "https://media-amazon.com",
+        "link": f"https://amazon.in{AMAZON_TRACKING_ID}"
+    },
+    {
+        "title": "Fire-Boltt Ninja Call Pro Plus Smart Watch with Bluetooth Calling",
+        "image": "https://media-amazon.com",
+        "link": f"https://amazon.in{AMAZON_TRACKING_ID}"
+    },
+    {
+        "title": "Pigeon Healthifry Digital Air Fryer 4.2L for Home Kitchen",
+        "image": "https://media-amazon.com",
+        "link": f"https://amazon.in{AMAZON_TRACKING_ID}"
+    }
+]
+
 # ==========================================
-# 2. AMAZON SE TRENDING PRODUCT NIKALNA
+# 2. AMAZON SE PRODUCT NIKALNA
 # ==========================================
 def get_random_amazon_deal():
     url = "https://rapidapi.com"
@@ -35,28 +53,27 @@ def get_random_amazon_deal():
             params={"query": random.choice(queries), "country": "IN"},
             timeout=25
         )
-        if res.status_code != 200:
-            print("RapidAPI Error:", res.status_code, res.text)
-            return None
-            
-        products = res.json().get("data", {}).get("products", [])
-        if not products:
-            print("Koi product nahi mila:", res.json())
-            return None
-            
-        item = random.choice(products[:15])
-        raw_url = item.get("product_url", "").split("?")[0]
-        return {
-            "title": item.get("product_title", "Amazon Best Seller"),
-            "image": item.get("product_photo", ""),
-            "link": f"{raw_url}?tag={AMAZON_TRACKING_ID.strip()}"
-        }
+        print("RapidAPI Status:", res.status_code)
+        if res.status_code == 200 and res.text.strip():
+            products = res.json().get("data", {}).get("products", [])
+            if products:
+                item = random.choice(products[:15])
+                raw_url = item.get("product_url", "").split("?")[0]
+                return {
+                    "title": item.get("product_title", "Amazon Best Seller"),
+                    "image": item.get("product_photo", ""),
+                    "link": f"{raw_url}?tag={AMAZON_TRACKING_ID.strip()}"
+                }
+        else:
+            print("RapidAPI Response:", res.text[:200])
     except Exception as e:
         print("Amazon Deal Fetch Error:", e)
-        return None
+        
+    print("Backup product use kiya ja raha hai...")
+    return random.choice(BACKUP_PRODUCTS)
 
 # ==========================================
-# 3. DHAMAKEDAR HINGLISH SCRIPT (GEMINI AI)
+# 3. HINGLISH SCRIPT (GEMINI AI)
 # ==========================================
 def make_script(title):
     url = f"https://googleapis.com{GEMINI_API_KEY.strip()}"
@@ -165,5 +182,3 @@ if __name__ == "__main__":
             print("Kaam Poora Hua!")
         else:
             print("Video nahi ban paya, upload cancel kiya gaya.")
-    else:
-        print("Product nahi mila, script ruk gayi.")
