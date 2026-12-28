@@ -16,7 +16,7 @@ PROFILES = [
     {"user": "profile_2", "platforms": ["youtube", "facebook"]},
 ]
 
-# Backup Products (Agar RapidAPI limit khatam ho jaye to yeh chalenge)
+# Backup Products (Working Images & Links)
 BACKUP_PRODUCTS = [
     {
         "title": "boAt Airdopes 141 Bluetooth TWS Earbuds with 42H Playtime",
@@ -39,10 +39,11 @@ BACKUP_PRODUCTS = [
 # 2. AMAZON SE PRODUCT NIKALNA
 # ==========================================
 def get_random_amazon_deal():
-    url = "https://rapidapi.com"
+    host = "rapidapi.com"
+    url = f"https://{host}/search"
     headers = {
         "x-rapidapi-key": RAPIDAPI_KEY.strip(),
-        "x-rapidapi-host": "rapidapi.com"
+        "x-rapidapi-host": host
     }
     queries = ["smartwatch", "earbuds", "home gadgets", "kitchen tools", "mens shoes"]
     
@@ -65,7 +66,7 @@ def get_random_amazon_deal():
                     "link": f"{raw_url}?tag={AMAZON_TRACKING_ID.strip()}"
                 }
         else:
-            print("RapidAPI Response:", res.text[:200])
+            print("RapidAPI Response:", res.text[:150])
     except Exception as e:
         print("Amazon Deal Fetch Error:", e)
         
@@ -76,7 +77,8 @@ def get_random_amazon_deal():
 # 3. HINGLISH SCRIPT (GEMINI AI)
 # ==========================================
 def make_script(title):
-    url = f"https://googleapis.com{GEMINI_API_KEY.strip()}"
+    base = "https://googleapis.com"
+    url = f"{base}?key={GEMINI_API_KEY.strip()}"
     prompt = (
         f"Write a 15-second super catchy, energetic Hinglish YouTube Shorts/Reels sales script for: {title}. "
         "Start with a shocking hook. Under 40 words. Only return spoken text without emojis or stage directions."
@@ -115,7 +117,9 @@ def make_video(img_url, script):
         ]
     }
     try:
-        res = requests.post(url, headers=headers, json=payload, timeout=25).json()
+        raw_res = requests.post(url, headers=headers, json=payload, timeout=25)
+        print("JSON2Video Create Status:", raw_res.status_code)
+        res = raw_res.json()
         project = res.get("project")
         if not project:
             print("JSON2Video Start Error:", res)
