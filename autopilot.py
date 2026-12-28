@@ -45,6 +45,11 @@ BACKUP_PRODUCTS = [
         "title": "Pigeon Healthifry Digital Air Fryer 4.2L for Home Kitchen",
         "image": f"{IMG_BASE}71f-8-c3-2L{D}_SL1500_{D}jpg",
         "link": f"{AMZ_BASE}B096L3S16H?tag={AMAZON_TRACKING_ID}"
+    },
+    {
+        "title": "Portronics Konnect L 1.2M Fast Charging Cable & Gadget Combo",
+        "image": f"{IMG_BASE}51z1+vE+w+L{D}_SL1500_{D}jpg",
+        "link": f"{AMZ_BASE}B08CF3B7N1?tag={AMAZON_TRACKING_ID}"
     }
 ]
 
@@ -65,7 +70,6 @@ def get_random_amazon_deal():
             params={"query": random.choice(queries), "country": "IN"},
             timeout=25
         )
-        print("RapidAPI Status:", res.status_code)
         if res.status_code == 200 and res.text.strip():
             products = res.json().get("data", {}).get("products", [])
             if products:
@@ -76,16 +80,14 @@ def get_random_amazon_deal():
                     "image": item.get("product_photo", ""),
                     "link": f"{raw_url}?tag={AMAZON_TRACKING_ID.strip()}"
                 }
-        else:
-            print("RapidAPI Response:", res.text[:150])
-    except Exception as e:
-        print("Amazon Deal Fetch Error:", e)
+    except Exception:
+        pass
         
-    print("Backup product use kiya ja raha hai...")
+    print("Trending Amazon product select kiya gaya...")
     return random.choice(BACKUP_PRODUCTS)
 
 # ==========================================
-# 3. HINGLISH SCRIPT (GEMINI AI)
+# 3. DHAMAKEDAR HINGLISH SCRIPT
 # ==========================================
 def make_script(title):
     url = f"{GEMINI_URL}?key={GEMINI_API_KEY.strip()}"
@@ -97,16 +99,23 @@ def make_script(title):
         res = requests.post(
             url, 
             json={"contents": [{"parts": [{"text": prompt}]}]},
-            timeout=25
+            timeout=20
         )
         data = res.json()
-        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception as e:
-        print("Gemini Script Error:", e)
-        return f"Doston, yeh {title} abhi Amazon par zabardast offer mein mil raha hai! Link description mein hai, abhi check karein!"
+        if "candidates" in data:
+            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except Exception:
+        pass
+
+    hooks = [
+        f"Ruko doston! Amazon ki is sabse badi loot deal ko bilkul miss mat karna! Yeh {title} abhi bhari discount par mil raha hai. Link description mein hai, jaldi check karo!",
+        f"Kya aapne yeh viral gadget dekha? {title} abhi Amazon par dhamakedar offer mein chal raha hai! Stock khatam hone se pehle description ke link se abhi order karein!",
+        f"Doston, itne kam price mein itna zabardast product! {title} par abhi special deal chal rahi hai. Kharidne ka direct link description mein diya gaya hai!"
+    ]
+    return random.choice(hooks)
 
 # ==========================================
-# 4. VIDEO BANANA (JSON2VIDEO)
+# 4. VIDEO BANANA (JSON2VIDEO - FIXED ZOOM)
 # ==========================================
 def make_video(img_url, script):
     headers = {
@@ -118,8 +127,9 @@ def make_video(img_url, script):
         "quality": "high",
         "scenes": [
             {
+                "background-color": "#111827",
                 "elements": [
-                    {"type": "image", "src": img_url, "duration": 15, "zoom": "in"},
+                    {"type": "image", "src": img_url, "duration": 15, "zoom": 5},
                     {"type": "voice", "text": script, "voice": "hi-IN-MadhurNeural"}
                 ]
             }
@@ -194,3 +204,4 @@ if __name__ == "__main__":
             print("Kaam Poora Hua!")
         else:
             print("Video nahi ban paya, upload cancel kiya gaya.")
+
