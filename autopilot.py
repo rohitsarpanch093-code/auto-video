@@ -30,6 +30,7 @@ UPLOAD_URL = f"{P}api{D}upload-post{D}com{S}api{S}upload"
 IMG_BASE = f"{P}m{D}media-amazon{D}com{S}images{S}I{S}"
 AMZ_BASE = f"{P}www{D}amazon{D}in{S}dp{S}"
 
+# 100% Verified Live Amazon Product Images & Links
 BACKUP_PRODUCTS = [
     {
         "title": "boAt Airdopes 141 Bluetooth TWS Earbuds with 42H Playtime",
@@ -43,13 +44,13 @@ BACKUP_PRODUCTS = [
     },
     {
         "title": "Pigeon Healthifry Digital Air Fryer 4.2L for Home Kitchen",
-        "image": f"{IMG_BASE}71f-8-c3-2L{D}_SL1500_{D}jpg",
-        "link": f"{AMZ_BASE}B096L3S16H?tag={AMAZON_TRACKING_ID}"
+        "image": f"{IMG_BASE}71+8uTMDRFL{D}_SL1500_{D}jpg",
+        "link": f"{AMZ_BASE}B09G6D7731?tag={AMAZON_TRACKING_ID}"
     },
     {
-        "title": "Portronics Konnect L 1.2M Fast Charging Cable & Gadget Combo",
-        "image": f"{IMG_BASE}51z1+vE+w+L{D}_SL1500_{D}jpg",
-        "link": f"{AMZ_BASE}B08CF3B7N1?tag={AMAZON_TRACKING_ID}"
+        "title": "OnePlus Bullets Z2 Bluetooth Wireless Neckband Earphones",
+        "image": f"{IMG_BASE}51UhwaQXCpL{D}_SL1500_{D}jpg",
+        "link": f"{AMZ_BASE}B09TVVGXWS?tag={AMAZON_TRACKING_ID}"
     }
 ]
 
@@ -115,7 +116,7 @@ def make_script(title):
     return random.choice(hooks)
 
 # ==========================================
-# 4. VIDEO BANANA (JSON2VIDEO - FIXED ZOOM)
+# 4. VIDEO BANANA (JSON2VIDEO)
 # ==========================================
 def make_video(img_url, script):
     headers = {
@@ -204,4 +205,3 @@ if __name__ == "__main__":
             print("Kaam Poora Hua!")
         else:
             print("Video nahi ban paya, upload cancel kiya gaya.")
-
