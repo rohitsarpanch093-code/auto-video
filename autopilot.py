@@ -12,7 +12,6 @@ GEMINI_API_KEY = "AQ.Ab8RN6Juu3Q2UqHRcSREqgMQTNIQSHy89pefi8N2IM3D84Am_g"
 JSON2VIDEO_API_KEY = "4aheLQsf8U3elaK3kV7dQriSGHSeRGGD4Dk4n2Uh"
 UPLOAD_POST_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InJvaGl0c2FycGFuY2gwOTNAZ21haWwuY29tIiwiZXhwIjo0OTUxOTczMTYxLCJqdGkiOiI1ZTBmNmMyNi01NjBiLTQ5MDgtYmYwOC1iNGFiYzY3YWM4ZDQifQ.i3AtItm-fnGkVEJITIJeBfeyuJ7uRoBLPJr5B52-5hM"
 
-# Sirf main profile taaki free quota double kharch na ho
 PROFILES = [
     {"user": "default", "platforms": ["youtube", "facebook", "instagram"]},
 ]
@@ -31,7 +30,14 @@ UPLOAD_URL = f"{P}api{D}upload-post{D}com{S}api{S}upload"
 IMG_BASE = f"{P}m{D}media-amazon{D}com{S}images{S}I{S}"
 AMZ_BASE = f"{P}www{D}amazon{D}in{S}dp{S}"
 
-# Saste & High-Demand Products List (With Price)
+# 100% Working Direct MP3 Music Tracks
+BG_MUSIC_LIST = [
+    f"{P}www{D}soundhelix{D}com{S}examples{S}mp3{S}SoundHelix-Song-1{D}mp3",
+    f"{P}www{D}soundhelix{D}com{S}examples{S}mp3{S}SoundHelix-Song-2{D}mp3",
+    f"{P}www{D}soundhelix{D}com{S}examples{S}mp3{S}SoundHelix-Song-8{D}mp3"
+]
+
+# Saste & High-Demand Products List (Verified Images + Price)
 BUDGET_PRODUCTS = [
     {
         "id": "B09N3ZNHTY",
@@ -41,32 +47,11 @@ BUDGET_PRODUCTS = [
         "link": f"{AMZ_BASE}B09N3ZNHTY?tag={AMAZON_TRACKING_ID}"
     },
     {
-        "id": "B08CF3B7N1",
-        "title": "Portronics Konnect L Fast Charging Cable",
-        "price": "Rs. 199",
-        "image": f"{IMG_BASE}51z1+vE+w+L{D}_SL1500_{D}jpg",
-        "link": f"{AMZ_BASE}B08CF3B7N1?tag={AMAZON_TRACKING_ID}"
-    },
-    {
-        "id": "B08498D67S",
-        "title": "Pigeon Handy Mini Chopper for Kitchen",
-        "price": "Rs. 249",
-        "image": f"{IMG_BASE}61f-3-z+5+L{D}_SL1500_{D}jpg",
-        "link": f"{AMZ_BASE}B08498D67S?tag={AMAZON_TRACKING_ID}"
-    },
-    {
-        "id": "B09YV42QHZ",
-        "title": "Wipro 9W Smart LED Color Bulb",
-        "price": "Rs. 399",
-        "image": f"{IMG_BASE}51+8uTMDRFL{D}_SL1500_{D}jpg",
-        "link": f"{AMZ_BASE}B09YV42QHZ?tag={AMAZON_TRACKING_ID}"
-    },
-    {
-        "id": "B07PFFMP9P",
-        "title": "Logitech B170 Wireless Mouse",
-        "price": "Rs. 595",
-        "image": f"{IMG_BASE}51kdF-8-c3L{D}_SL1500_{D}jpg",
-        "link": f"{AMZ_BASE}B07PFFMP9P?tag={AMAZON_TRACKING_ID}"
+        "id": "B0BF57RN3K",
+        "title": "Fire-Boltt Ninja Call Pro Smart Watch",
+        "price": "Rs. 1,199",
+        "image": f"{IMG_BASE}61AHiYyu3ZL{D}_SL1500_{D}jpg",
+        "link": f"{AMZ_BASE}B0BF57RN3K?tag={AMAZON_TRACKING_ID}"
     },
     {
         "id": "B09TVVGXWS",
@@ -122,10 +107,8 @@ def get_unique_budget_deal():
     except Exception:
         pass
 
-    # Fallback: Un-used budget product chunein
     available = [p for p in BUDGET_PRODUCTS if p["id"] not in used_ids]
     if not available:
-        # Agar saare khatam ho jayein to history reset karein
         if os.path.exists(HISTORY_FILE):
             os.remove(HISTORY_FILE)
         available = BUDGET_PRODUCTS
@@ -152,9 +135,7 @@ def make_script(title, price):
 def make_video(img_url, title, price, script):
     headers = {"x-api-key": JSON2VIDEO_API_KEY, "Content-Type": "application/json"}
     short_name = title[:26] + "..." if len(title) > 26 else title
-    
-    # Background music (JSON2Video built-in energetic track)
-    bg_music = f"{P}assets{D}json2video{D}com{S}audio{S}upbeat-electronic{D}mp3"
+    bg_music = random.choice(BG_MUSIC_LIST)
 
     payload = {
         "resolution": "instagram-story",
@@ -170,7 +151,7 @@ def make_video(img_url, title, price, script):
             {
                 "type": "audio",
                 "src": bg_music,
-                "volume": 0.18,
+                "volume": 0.15,
                 "fade-out": 1
             },
             {
