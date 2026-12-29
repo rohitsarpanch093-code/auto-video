@@ -21,3 +21,11 @@ jobs:
           python-version: '3.10'
       - run: pip install requests
       - run: python autopilot.py
+      - name: Save Product History
+        run: |
+          git config user.name "AutoBot"
+          git config user.email "bot@github.com"
+          git add used_products.txt || true
+          git commit -m "Update used products" || true
+          git push || true
+          
