@@ -16,7 +16,7 @@ PROFILES = [
     {"user": "Rohit", "platforms": ["youtube", "facebook", "instagram"]},
 ]
 
-# Tamper-Proof URLs
+# URLs
 S = chr(47)
 D = chr(46)
 P = "https:" + S + S
@@ -58,7 +58,7 @@ def get_random_amazon_deal():
         "x-rapidapi-key": RAPIDAPI_KEY.strip(),
         "x-rapidapi-host": RAPID_HOST
     }
-    queries = ["smartwatch", "earbuds", "home gadgets", "kitchen tools", "mens shoes"]
+    queries = ["smartwatch", "earbuds", "home gadgets", "kitchen tools", "gaming accessories", "mens shoes"]
     try:
         res = requests.get(
             RAPID_URL,
@@ -71,24 +71,32 @@ def get_random_amazon_deal():
             if products:
                 item = random.choice(products[:15])
                 raw_url = item.get("product_url", "").split("?")[0]
-                return {
-                    "title": item.get("product_title", "Amazon Best Seller"),
-                    "image": item.get("product_photo", ""),
-                    "link": f"{raw_url}?tag={AMAZON_TRACKING_ID.strip()}"
-                }
-    except Exception:
-        pass
+                photo = item.get("product_photo", "")
+                if photo:
+                    return {
+                        "title": item.get("product_title", "Amazon Best Seller"),
+                        "image": photo,
+                        "link": f"{raw_url}?tag={AMAZON_TRACKING_ID.strip()}"
+                    }
+    except Exception as e:
+        print("Amazon API Warning, using backup:", e)
     return random.choice(BACKUP_PRODUCTS)
 
 # ==========================================
-# 2. ULTRA-FAST 10-SECOND PUNCHY SCRIPT
+# 2. KHATARNAK VIRAL MASTER PROMPT (GEMINI)
 # ==========================================
 def make_script(title):
     url = f"{GEMINI_URL}?key={GEMINI_API_KEY.strip()}"
+    short_prod = title[:45]
     prompt = (
-        f"Write a 9-second ultra-energetic, fast-paced Hinglish Reels/Shorts ad script for: {title}. "
-        "Must be under 24 words so it finishes in 9 seconds! "
-        "Start with a shocking hook, create instant FOMO, and tell them to click the description link right now. Return ONLY spoken words."
+        f"Act as a viral Indian YouTube Shorts & Instagram Reels creator. "
+        f"Write a 9-second high-voltage, aggressive, fast-paced Hinglish ad script for: '{short_prod}'. "
+        "Rules:\n"
+        "1. Strictly under 22 words so it speaks fast in 9 seconds.\n"
+        "2. 0-2 sec Hook: Start with a shocking line like 'Ruko! Yeh galti mat karna...' or 'Itna sasta kaise ho gaya?!'\n"
+        "3. 2-6 sec Body: Highlight why everyone is buying this right now.\n"
+        "4. 6-9 sec CTA: Urgent FOMO - 'Link description mein hai, stock khatam hone se pehle abhi loot lo!'\n"
+        "5. Return ONLY the spoken Hinglish lines. No emojis, no quotes, no extra text."
     )
     try:
         res = requests.post(
@@ -98,14 +106,15 @@ def make_script(title):
         )
         data = res.json()
         if "candidates" in data:
-            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception:
-        pass
+            script_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return script_text.replace('"', '').replace('*', '')
+    except Exception as e:
+        print("Gemini Warning, using fallback script:", e)
 
     punchy_scripts = [
-        f"Ruko! Amazon par {title} ka price achanak gir gaya hai! Yeh loot deal sirf aaj ke liye hai, link description mein hai abhi check karo!",
-        f"Bhai, itne saste mein {title} dobara nahi milega! Stock khatam hone se pehle description ke link par click karke abhi order karo!",
-        f"Alert! {title} par ab tak ka sabse bada discount chal raha hai! Price badhne se pehle link description mein hai, jaldi loot lo!"
+        f"Ruko! Amazon par {short_prod} ka price achanak gir gaya hai! Yeh loot deal sirf aaj ke liye hai, link description mein hai abhi loot lo!",
+        f"Bhai, itne saste mein {short_prod} dobara nahi milega! Stock khatam hone se pehle description ke link par click karke abhi order karo!",
+        f"Alert! {short_prod} par ab tak ka sabse bada discount chal raha hai! Price badhne se pehle link description mein hai, jaldi check karo!"
     ]
     return random.choice(punchy_scripts)
 
@@ -117,7 +126,7 @@ def make_video(img_url, title, script):
         "x-api-key": JSON2VIDEO_API_KEY.strip(),
         "Content-Type": "application/json"
     }
-    short_name = title[:30] + "..." if len(title) > 30 else title
+    short_name = title[:28] + "..." if len(title) > 28 else title
 
     payload = {
         "resolution": "instagram-story",
@@ -126,82 +135,90 @@ def make_video(img_url, title, script):
             {
                 "type": "voice",
                 "text": script,
-                "voice": "hi-IN-SwaraNeural"
+                "voice": "hi-IN-MadhurNeural",
+                "rate": "+12%"
             },
             {
                 "type": "subtitles",
                 "settings": {
                     "style": "boxed-word",
-                    "font-size": 65,
+                    "font-size": 72,
                     "word-color": "#000000",
                     "box-color": "#FACC15",
                     "line-color": "#FFFFFF",
                     "outline-color": "#000000",
-                    "outline-width": 4,
-                    "position": "bottom-center"
+                    "outline-width": 5,
+                    "position": "center-center"
                 }
             }
         ],
         "scenes": [
             {
                 "duration": 3,
-                "background-color": "#991B1B",
-                "transition": {"style": "zoomin", "duration": 0.4},
+                "background-color": "#7F1D1D",
+                "transition": {"style": "zoomin", "duration": 0.3},
                 "elements": [
                     {
                         "type": "text",
-                        "text": "⚠️ PRICE DROP ALERT! ⚠️",
+                        "text": "🚨 BIGGEST LOOT DEAL 🚨",
                         "style": "003",
-                        "settings": {"font-size": 68, "color": "#FACC15", "text-align": "center"},
-                        "y": 190
+                        "settings": {"font-size": 65, "color": "#FACC15", "text-align": "center"},
+                        "y": 180
                     },
                     {
                         "type": "image",
                         "src": img_url,
-                        "zoom": 10,
-                        "y": 480,
-                        "height": 760
+                        "zoom": 15,
+                        "y": 460,
+                        "height": 780
                     }
                 ]
             },
             {
                 "duration": 4,
-                "background-color": "#090D16",
-                "transition": {"style": "wipeup", "duration": 0.4},
+                "background-color": "#0F172A",
+                "transition": {"style": "wipeup", "duration": 0.3},
                 "elements": [
                     {
                         "type": "text",
                         "text": f"🔥 {short_name}",
                         "style": "001",
-                        "settings": {"font-size": 56, "color": "#38BDF8", "text-align": "center"},
-                        "y": 190
+                        "settings": {"font-size": 55, "color": "#38BDF8", "text-align": "center"},
+                        "y": 180
                     },
                     {
                         "type": "image",
                         "src": img_url,
-                        "zoom": -8,
-                        "y": 480,
-                        "height": 800
+                        "zoom": -12,
+                        "y": 460,
+                        "height": 820
+                    },
+                    {
+                        "type": "text",
+                        "text": "⚡ LIMITED STOCK ⚡",
+                        "style": "003",
+                        "settings": {"font-size": 58, "color": "#F43F5E", "text-align": "center"},
+                        "y": 1400
                     }
                 ]
             },
             {
                 "duration": 3,
-                "background-color": "#065F46",
+                "background-color": "#064E3B",
                 "elements": [
                     {
                         "type": "image",
                         "src": img_url,
-                        "zoom": 9,
-                        "y": 380,
-                        "height": 680
+                        "zoom": 14,
+                        "y": 360,
+                        "height": 700
                     },
                     {
                         "type": "text",
-                        "text": "⚡ ORDER NOW ⚡\n👇 LINK IN DESCRIPTION 👇",
+                        "text": "👇 BUY LINK IN DESCRIPTION 👇\n🛒 ORDER FAST!",
                         "style": "003",
-                        "settings": {"font-size": 62, "color": "#FACC15", "text-align": "center"},
-                        "y": 1150
+                        "settings": {"font-size": 60, "color": "#FACC15", "text-align": "center"},
+                        "y": 1180
                     }
                 ]
             }
@@ -215,7 +232,7 @@ def make_video(img_url, title, script):
             print("JSON2Video Start Error:", res)
             return None
 
-        print(f"10s High-Voltage Video render ho raha hai (Project ID: {project})...")
+        print(f"10s Khatarnak Video render ho raha hai (Project ID: {project})...")
         for _ in range(30):
             time.sleep(10)
             status = requests.get(f"{JSON2VIDEO_URL}?project={project}", headers=headers, timeout=25).json()
@@ -229,15 +246,32 @@ def make_video(img_url, title, script):
         print("JSON2Video Error:", e)
     return None
 
+# ==========================================
+# 4. 100% SAFE UPLOAD (UNDER 100 CHARS TITLE)
+# ==========================================
 def upload_now(video_url, title, link):
     headers = {"Authorization": f"Apikey {UPLOAD_POST_API_KEY.strip()}"}
-    short_title = title[:80] + "..." if len(title) > 80 else title
-    caption = f"🚨 PRICE DROP: {short_title} 🔥\n\n🛒 Direct Buy Link: {link}\n\n#shorts #amazonfinds #lootdeals #viralgadgets"
+    
+    # YouTube Title strictly under 95 characters
+    clean_prod = title.replace("\n", " ").strip()
+    if len(clean_prod) > 55:
+        clean_prod = clean_prod[:52] + "..."
+        
+    safe_yt_title = f"🚨 LOOT DEAL: {clean_prod} 🔥 #shorts"
+    safe_yt_title = safe_yt_title[:95]  # Double safety check for 100 char limit
+
+    full_description = (
+        f"🚨 PRICE DROP ALERT: {title} 🔥\n\n"
+        f"🛒 Direct Amazon Buy Link:\n{link}\n\n"
+        f"⚡ Hurry! Offer valid for limited time only.\n"
+        f"#shorts #amazonfinds #lootdeals #viralgadgets #techdeals #india"
+    )
 
     for p in PROFILES:
         data = {
             "user": p["user"],
-            "title": caption,
+            "title": safe_yt_title,
+            "description": full_description,
             "video": video_url,
             "platform[]": p["platforms"]
         }
@@ -254,6 +288,7 @@ if __name__ == "__main__":
     if product:
         print("Product Mila:", product["title"])
         script = make_script(product["title"])
+        print("Generated Script:", script)
         video = make_video(product["image"], product["title"], script)
         if video:
             print("10s Viral Video Taiyar Hai:", video)
