@@ -30,14 +30,12 @@ UPLOAD_URL = f"{P}api{D}upload-post{D}com{S}api{S}upload"
 IMG_BASE = f"{P}m{D}media-amazon{D}com{S}images{S}I{S}"
 AMZ_BASE = f"{P}www{D}amazon{D}in{S}dp{S}"
 
-# 100% Working Direct MP3 Music Tracks
 BG_MUSIC_LIST = [
     f"{P}www{D}soundhelix{D}com{S}examples{S}mp3{S}SoundHelix-Song-1{D}mp3",
     f"{P}www{D}soundhelix{D}com{S}examples{S}mp3{S}SoundHelix-Song-2{D}mp3",
     f"{P}www{D}soundhelix{D}com{S}examples{S}mp3{S}SoundHelix-Song-8{D}mp3"
 ]
 
-# Saste & High-Demand Products List (Verified Images + Price)
 BUDGET_PRODUCTS = [
     {
         "id": "B09N3ZNHTY",
@@ -151,6 +149,7 @@ def make_video(img_url, title, price, script):
             {
                 "type": "audio",
                 "src": bg_music,
+                "duration": 10,
                 "volume": 0.15,
                 "fade-out": 1
             },
