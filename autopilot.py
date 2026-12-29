@@ -16,7 +16,7 @@ PROFILES = [
     {"user": "Rohit", "platforms": ["youtube", "facebook", "instagram"]},
 ]
 
-# URLs
+# Tamper-Proof URLs
 S = chr(47)
 D = chr(46)
 P = "https:" + S + S
@@ -108,8 +108,8 @@ def make_script(title):
         if "candidates" in data:
             script_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
             return script_text.replace('"', '').replace('*', '')
-    except Exception as e:
-        print("Gemini Warning, using fallback script:", e)
+    except Exception:
+        pass
 
     punchy_scripts = [
         f"Ruko! Amazon par {short_prod} ka price achanak gir gaya hai! Yeh loot deal sirf aaj ke liye hai, link description mein hai abhi loot lo!",
@@ -119,7 +119,7 @@ def make_script(title):
     return random.choice(punchy_scripts)
 
 # ==========================================
-# 3. 10-SECOND HIGH-VOLTAGE VIDEO (JSON2VIDEO)
+# 3. 10-SECOND HIGH-VOLTAGE VIDEO (FIXED ZOOM <= 10)
 # ==========================================
 def make_video(img_url, title, script):
     headers = {
@@ -135,8 +135,8 @@ def make_video(img_url, title, script):
             {
                 "type": "voice",
                 "text": script,
-                "voice": "hi-IN-MadhurNeural",
-                "rate": "+12%"
+                "voice": "hi-IN-SwaraNeural",
+                "rate": "+15%"
             },
             {
                 "type": "subtitles",
@@ -168,7 +168,7 @@ def make_video(img_url, title, script):
                     {
                         "type": "image",
                         "src": img_url,
-                        "zoom": 15,
+                        "zoom": 10,
                         "y": 460,
                         "height": 780
                     }
@@ -189,7 +189,7 @@ def make_video(img_url, title, script):
                     {
                         "type": "image",
                         "src": img_url,
-                        "zoom": -12,
+                        "zoom": -10,
                         "y": 460,
                         "height": 820
                     },
@@ -209,7 +209,7 @@ def make_video(img_url, title, script):
                     {
                         "type": "image",
                         "src": img_url,
-                        "zoom": 14,
+                        "zoom": 10,
                         "y": 360,
                         "height": 700
                     },
@@ -252,13 +252,12 @@ def make_video(img_url, title, script):
 def upload_now(video_url, title, link):
     headers = {"Authorization": f"Apikey {UPLOAD_POST_API_KEY.strip()}"}
     
-    # YouTube Title strictly under 95 characters
     clean_prod = title.replace("\n", " ").strip()
     if len(clean_prod) > 55:
         clean_prod = clean_prod[:52] + "..."
         
     safe_yt_title = f"🚨 LOOT DEAL: {clean_prod} 🔥 #shorts"
-    safe_yt_title = safe_yt_title[:95]  # Double safety check for 100 char limit
+    safe_yt_title = safe_yt_title[:95]
 
     full_description = (
         f"🚨 PRICE DROP ALERT: {title} 🔥\n\n"
